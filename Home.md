@@ -1,3 +1,4 @@
+## What is it?
 gmlogging-suite Is a collection of scripts to make logging, debugging, and reporting errors in GameMaker Studio 2 a nicer experience.
 
 ## Features
