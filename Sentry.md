@@ -45,6 +45,8 @@ The available options are:
 - **question**: This string contains the "Would you like to submit this error?" text that is shown at the bottom of the question dialogue. It can be customized.
 - **thanks**: This string contains the "Report submitted, thanks!" text that is shown after the report is submitted. It can be customized.
 - **newline**: This string contains the newline character used in the messages. It can be customized in case the defaults do not correctly render on some platforms.
+- **include_parameters**: (default: false): whether to include the launch parameters of the game. Note: this can sometimes contain identifiable information such as the installation path of the game
+- **include_device_hash**: (default: false): attempts to create a unique hardware hash using the ds_map_secure_save() function. This doesn' twork on some platforms
 
 ### Tags
 Tags are additional key:value pairs that can be stored in the sentry instance, that will be sent alongside your error reports. They are useful for storing additional context information about the game, such as game mode, or other game settings.
@@ -81,15 +83,14 @@ Not all arguments are required. For example, to use just a username:
 ```gml
 sentry.set_user(undefined, undefined, "username")
 ```
-(Note in newer GMS2 versions you are able to do `sentry.set_user(,,"username")`)
 
 User data can be cleared using `sentry.clear_user()`.
 
 ### Sending a report manually
-Using `exception_unhandled_handler(sentry.exception_handler);` will cause any exceptions that normally lead to a crash of the game to be handled and a report sent. However there are occasions where you might wish to manually send a report. This can be done using `send_report()`
+Using `exception_unhandled_handler(sentry.get_exception_handler());` will cause any exceptions that normally lead to a crash of the game to be handled and a report sent. However there are occasions where you might wish to manually send a report. This can be done using `send_report()`
 
 ```gml
-sentry.send_report(LEVEL_INFO, "Here is a report")
+sentry.send_report(Logger.INFO, "Here is a report")
 ```
 
 Note: options like the **ask_to_send** also apply here.
@@ -119,11 +120,3 @@ Or you can opt to delete all backed up reports without taking further action
 ```gml
 sentry.delete_all_backed_up_reports()
 ```
-
-### Turning Sentry off
-Sentry can be turned off by instantiating it with an invalid DSN, for example: `sentry = new Sentry("")`. Sentry will normally show an error to inform you that the DSN was invalid (a way to ensure you don't accidentally ship the game with a bad DSN), however this error message can be surpressed by setting the macro `SENTRY_WARN_WHEN_NO_DSN` in the `Sentry/_sentry_macros` resource to `false`. Doing this will cause no error to show up when DSN is invalid.
-
-This allows Sentry to be used without it sending reports to Sentry.io. It will carry out all of its other behaviours, including saving error logs to file, and showing popups to ask whether a user wants to send the report, but will simply not run the code that actually does the sending. This is useful to turn off Sentry during development, where a large volume of errors would be expected.
-
-Don't forget to turn it back on for release!
- 

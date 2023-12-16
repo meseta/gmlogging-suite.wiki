@@ -107,7 +107,7 @@ catch (_err) {
 }
 ```
 
-By default, the log level of the exception is "error", but can be changed: `logger.exception(_err, LOG_WARNING)`.
+By default, the log level of the exception is "error", but can be changed: `logger.exception(_err, Logger.WARNING)`.
 
 The `exception()` method can work with the new Exception object that's part of this package.
 
@@ -119,19 +119,19 @@ logger = new Logger();
 
 logger.debug("start");
 
-logger.set_level(LOG_INFO);
+logger.set_level(Logger.INFO);
 
 logger.debug("hello");
 logger.warning("world");
 ```
 
-In the above example, the log message "start" will be printed. But after setting the log level to `LOG_INFO` (a handy macro for just "info"), the next debug-level log message "hello" will be silenced, while the warning-level log message "world" will still print as warnings have a higher level than info. The log level order is (from highest to lowest):
+In the above example, the log message "start" will be printed. But after setting the log level to `Logger.INFO` (a handy static variable for just "info"), the next debug-level log message "hello" will be silenced, while the warning-level log message "world" will still print as warnings have a higher level than info. The log level order is (from highest to lowest):
 
-- LOG_FATAL
-- LOG_ERROR
-- LOG_WARNING
-- LOG_INFO
-- LOG_DEBUG
+- Logger.FATAL
+- Logger.ERROR
+- Logger.WARNING
+- Logger.INFO
+- Logger.DEBUG
 
 This is useful in development to quickly turn on and off groups of logs. This means you don't have to remove groups of debug logs just to make the logging quieter, you can adjust the log level instead.
 
@@ -165,9 +165,10 @@ Note: when you spawn new loggers by binding, they will know who their "grandpare
 Logger can be put into json logging mode, which will cause all the log messages in the output console and any logfiles to be in json format. This is useful for working with other tools.
 
 ```gml
-logger = new Logger().json_mode();
+logger = new Logger();
+logger.set_global_json();
 ```
 
-You can turn json mode off again using` .json_mode(false)`.
+You can turn json mode off again using `logger.set_global_json(false)`.
 
 This does not affect the functionality of the Sentry integration. It will continue to work as normal.
